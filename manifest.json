@@ -1,17 +1,32 @@
 {
-  "name": "Bookmark Popup Opener",
-  "version": "1.0",
+  "name": "Configurable Bookmark Popups",
+  "description": "Open one or more URLs in custom windows via shortcuts, popup, context menu, or omnibox.",
+  "version": "2.1.0",
   "manifest_version": 3,
-  "action": {},
-  "commands": {
-    "open-bookmark": {
-      "suggested_key": {
-        "default": "Ctrl+Shift+E"
-      },
-      "description": "Open bookmark in popup"
-    }
-  },
+
+  "permissions": ["storage", "contextMenus"],
+
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_title": "Bookmark Popups",
+    "default_popup": "popup.html"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "omnibox": { "keyword": "bp" },
+
+  "commands": {
+    "slot1": { "suggested_key": { "default": "Ctrl+Shift+E" }, "description": "Bookmark Slot 1" },
+    "slot2": { "suggested_key": { "default": "Ctrl+Shift+1" }, "description": "Bookmark Slot 2" },
+    "slot3": { "suggested_key": { "default": "Ctrl+Shift+2" }, "description": "Bookmark Slot 3" },
+    "slot4": { "suggested_key": { "default": "Ctrl+Shift+3" }, "description": "Bookmark Slot 4" }
   }
 }
