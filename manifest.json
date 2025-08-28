@@ -1,0 +1,17 @@
+{
+  "name": "Bookmark Popup Opener",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {},
+  "commands": {
+    "open-bookmark": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E"
+      },
+      "description": "Open bookmark in popup"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
